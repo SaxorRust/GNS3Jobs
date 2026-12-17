@@ -1,0 +1,87 @@
+# ==============================================================================
+# GNS3: Imágenes, discos virtuales y paquetes exportados (binarios / pesados)
+# ==============================================================================
+*.bin
+*.image
+*.iou
+*.qcow
+*.qcow2
+*.img
+*.vmdk
+*.vdi
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.iso
+*.gns3project
+
+# ==============================================================================
+# GNS3: Estado en tiempo de ejecución, locks y archivos temporales de emulación
+# ==============================================================================
+# Discos y overlays de QEMU / VMs
+**/project-files/qemu/
+**/project-files/virtualbox/
+**/project-files/vmware/
+**/project-files/docker/
+
+# Archivos binarios/volátiles de Dynamips (se conservan los *.cfg de texto)
+*.nvram
+*.ghost
+*.lock
+*.md5sum
+**/dynamips/**/c*_i*_bootflash
+**/dynamips/**/c*_i*_iomem
+**/dynamips/**/c*_i*_lock
+**/dynamips/**/c*_i*_nvram
+**/dynamips/**/c*_i*_rom*
+**/dynamips/**/c*_i*_slot*
+**/dynamips/**/c*_i*_disk*
+**/dynamips/**/c*_i*_log.txt
+**/dynamips/**/ilt_*
+dynamips_i*_log.txt
+dynamips_i*_stdout.txt
+
+# IOU / licencias y temporales
+.iourc
+iourc.txt
+**/iou/**/nvram_*
+**/iou/**/wrapper.log
+
+# Capturas de paquetes (Wireshark)
+**/project-files/captures/
+*.pcap
+*.pcapng
+*.cap
+
+# Bases de datos locales, volcados y logs genéricos
+*.db
+*.sqlite
+*.sqlite3
+*.log
+volcadosSistema/
+
+# ==============================================================================
+# Python / Automatización de red (para scripts futuros)
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ==============================================================================
+# Secretos, archivos de respaldo, editores y SO
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
