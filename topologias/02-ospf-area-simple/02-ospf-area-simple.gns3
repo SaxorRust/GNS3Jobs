@@ -4,7 +4,7 @@
     "auto_start": false,
     "drawing_grid_size": 25,
     "grid_size": 75,
-    "name": "OSPF2basico",
+    "name": "02-ospf-area-simple",
     "project_id": "e94ee88d-2052-4760-8cb9-907aa4e4a8df",
     "revision": 10,
     "scene_height": 1000,

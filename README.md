@@ -1,28 +1,41 @@
 # GNS3Jobs
 
-Repositorio de prácticas de redes, topologías Cisco y documentación técnica de despliegue y resolución de incidencias en **GNS3 (`3.0.6`)** sobre Linux.
+[![Security & Privacy Check](https://github.com/SaxorRust/GNS3Jobs/actions/workflows/security-privacy.yml/badge.svg)](https://github.com/SaxorRust/GNS3Jobs/actions/workflows/security-privacy.yml)
+
+Repositorio de laboratorios de redes, seguridad de infraestructura y operación técnica sobre **GNS3 (`3.0.6`)** en Linux (Debian / Kali Rolling), construido con enfoque **BYOI** (*Bring Your Own Image*), documentación de causa raíz y controles automatizados de higiene y privacidad.
+
+---
+
+## Laboratorios disponibles
+
+| ID | Topología | Enfoque / Tecnologías | Motores GNS3 | Configuraciones legibles |
+|---|---|---|---|---|
+| **01** | [`01-conectividad-pat`](topologias/01-conectividad-pat/README.md) | DHCP Server, NAT Overload (PAT), salida vía `virbr0` | `Dynamips`, `VPCS`, `NAT` | [`R1.cfg`](topologias/01-conectividad-pat/configs/R1.cfg), [`PC1`](topologias/01-conectividad-pat/configs/PC1.vpc), [`PC2`](topologias/01-conectividad-pat/configs/PC2.vpc) |
+| **02** | [`02-ospf-area-simple`](topologias/02-ospf-area-simple/README.md) | OSPFv2 (`area 0`), `passive-interface`, enlace P2P, Serial HDLC, switching L2 | `Dynamips`, `QEMU (IOSv)`, `IOU L3/L2`, `VPCS` | [`R1.cfg`](topologias/02-ospf-area-simple/configs/R1.cfg), [`R2.cfg`](topologias/02-ospf-area-simple/configs/R2.cfg), [`IOU1.cfg`](topologias/02-ospf-area-simple/configs/IOU1.cfg), [`IOU2.cfg`](topologias/02-ospf-area-simple/configs/IOU2.cfg), [`CiscoIOSv-1.cfg`](topologias/02-ospf-area-simple/configs/CiscoIOSv-1.cfg) |
 
 ---
 
 ## Documentación técnica
 
 - **[`docs/instalacion_gns3_debian_kali.md`](docs/instalacion_gns3_debian_kali.md)** — Despliegue nativo de GNS3 `3.0.6` en Debian / Kali Rolling (`venv` con `PyQt6`, compilación de `ubridge` con `setcap`, soporte 32-bit `i386` para IOU y `KVM`).
-- **[`docs/hallazgos_y_resolucion.md`](docs/hallazgos_y_resolucion.md)** — Análisis de causa raíz e incidencias resueltas (código fuente de GNS3, conversión de discos auxiliares `QCOW2`, calibración `Idle-PC`, bridging L2 sobre Wi-Fi vs nodo `NAT`/`virbr0` y PAT clásico vs NVI en Cisco IOS).
+- **[`docs/hallazgos_y_resolucion.md`](docs/hallazgos_y_resolucion.md)** — Análisis de causa raíz e incidencias resueltas (código fuente de GNS3, conversión de discos auxiliares `QCOW2`, calibración `Idle-PC`, aislamiento de `xml.cisco.com` en `127.0.0.127`, bridging L2 sobre Wi-Fi vs nodo `NAT`/`virbr0` y PAT clásico vs NVI en Cisco IOS).
 - **[`docs/plataformas_y_entorno_gns3.md`](docs/plataformas_y_entorno_gns3.md)** — Arquitectura de directorios y matriz de plataformas/motores soportados (`Dynamips`, `QEMU`, `IOU`, `VPCS`, `NAT`).
 
-## Automatización
+## Automatización, seguridad e higiene
 
+- **[`.github/workflows/security-privacy.yml`](.github/workflows/security-privacy.yml)** — Pipeline de GitHub Actions que ejecuta detección de secretos con `Gitleaks` y auditoría de higiene/rutas locales.
+- **[`.github/scripts/check_privacy.sh`](.github/scripts/check_privacy.sh)** — Script de verificación para impedir la subida de binarios propietarios, licencias IOU, capturas PCAP, volcados locales o rutas personales.
 - **[`scripts/setup_system_deps.sh`](scripts/setup_system_deps.sh)** — Script Bash para habilitar `i386`, instalar paquetes base (`dynamips`, `vpcs`, `libvirt`, módulos `PyQt6`, librerías 32-bit), enlazar `libcrypto.so.4`, instalar `ubridge` y asignar grupos `kvm`/`libvirt`.
-
-## Topologías disponibles
-
-- **[`topologias/ConectividadBasicaPAT/`](topologias/ConectividadBasicaPAT/README.md)** — Laboratorio con router Cisco `7200` (`R1`), servidores DHCP para `PC1`/`PC2` (`VPCS`), enlace `NAT1` (`virbr0`) y configuración PAT (`ip nat inside source ... overload`).
-- **[`topologias/OSPFareaSimpleBasica/`](topologias/OSPFareaSimpleBasica/README.md)** — Laboratorio OSPFv2 en área única (`area 0`) multi-plataforma (`c7200` Dynamips, `Cisco IOSv` QEMU, `IOU L3`/`L2` y `VPCS`) con `passive-interface`, enlace Ethernet punto a punto y respaldo de configuración para `CiscoIOSv-1`.
 
 ## Estructura del repositorio
 
 ```text
 .
+├── .github/
+│   ├── scripts/
+│   │   └── check_privacy.sh
+│   └── workflows/
+│       └── security-privacy.yml
 ├── .gitignore
 ├── README.md
 ├── docs/
@@ -32,15 +45,27 @@ Repositorio de prácticas de redes, topologías Cisco y documentación técnica 
 ├── scripts/
 │   └── setup_system_deps.sh
 └── topologias/
-    ├── ConectividadBasicaPAT/
+    ├── 01-conectividad-pat/
+    │   ├── 01-conectividad-pat.gns3
     │   ├── README.md
-    │   ├── conectividad basica.gns3
+    │   ├── configs/
+    │   │   ├── PC1.vpc
+    │   │   ├── PC2.vpc
+    │   │   └── R1.cfg
     │   └── project-files/
-    └── OSPFareaSimpleBasica/
-        ├── Diagrama de red.png
+    └── 02-ospf-area-simple/
+        ├── 02-ospf-area-simple.gns3
         ├── README.md
-        ├── OSPF2basico.gns3
         ├── configs/
-        │   └── CiscoIOSv-1.cfg
+        │   ├── CiscoIOSv-1.cfg
+        │   ├── IOU1.cfg
+        │   ├── IOU2.cfg
+        │   ├── PC1.vpc
+        │   ├── PC2.vpc
+        │   ├── PC3.vpc
+        │   ├── PC4.vpc
+        │   ├── R1.cfg
+        │   └── R2.cfg
+        ├── diagrama.png
         └── project-files/
 ```
