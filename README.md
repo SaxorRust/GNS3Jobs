@@ -19,12 +19,17 @@ Repositorio de laboratorios de redes, seguridad de infraestructura y operación 
 
 - **[`docs/instalacion_gns3_debian_kali.md`](docs/instalacion_gns3_debian_kali.md)** — Despliegue nativo de GNS3 `3.0.6` en Debian / Kali Rolling (`venv` con `PyQt6`, compilación de `ubridge` con `setcap`, soporte 32-bit `i386` para IOU y `KVM`).
 - **[`docs/hallazgos_y_resolucion.md`](docs/hallazgos_y_resolucion.md)** — Análisis de causa raíz e incidencias resueltas (código fuente de GNS3, conversión de discos auxiliares `QCOW2`, calibración `Idle-PC`, aislamiento de `xml.cisco.com` en `127.0.0.127`, bridging L2 sobre Wi-Fi vs nodo `NAT`/`virbr0` y PAT clásico vs NVI en Cisco IOS).
-- **[`docs/plataformas_y_entorno_gns3.md`](docs/plataformas_y_entorno_gns3.md)** — Arquitectura de directorios y matriz de plataformas/motores soportados (`Dynamips`, `QEMU`, `IOU`, `VPCS`, `NAT`).
+- **[`docs/plataformas_y_entorno_gns3.md`](docs/plataformas_y_entorno_gns3.md)** — Arquitectura de directorios, matriz de plataformas soportadas (`Dynamips`, `QEMU`, `IOU`, `VPCS`, `NAT`) y arsenal abierto previsto para Ciberseguridad/SOC.
+- **Casos de troubleshooting y análisis de paquetes (`tshark` / *crashdumps*):**
+  - [`01-dhcp-wifi-y-pat-nvi.md`](docs/casos_troubleshooting/01-dhcp-wifi-y-pat-nvi.md) — Evidencia `tshark` del fallo DHCP sobre Wi-Fi `managed`, error de sintaxis NVI y PAT operativo en `virbr0`.
+  - [`02-ospf-serial-hdlc-y-passive-interface.md`](docs/casos_troubleshooting/02-ospf-serial-hdlc-y-passive-interface.md) — Inspección de Cisco HDLC/SLARP, parámetros *Hello* OSPF y fuga multicast antes de `passive-interface`.
+  - [`03-crashdump-iosvl2-qemu-kvm.md`](docs/casos_troubleshooting/03-crashdump-iosvl2-qemu-kvm.md) — Triaje sanitizado de corrupción de memoria y excepción `Overflow(4)` en `Cisco IOSvL2` (`15.2(4.0.55)E`).
 
 ## Automatización, seguridad e higiene
 
-- **[`.github/workflows/security-privacy.yml`](.github/workflows/security-privacy.yml)** — Pipeline de GitHub Actions que ejecuta detección de secretos con `Gitleaks` y auditoría de higiene/rutas locales.
+- **[`.github/workflows/security-privacy.yml`](.github/workflows/security-privacy.yml)** — Pipeline de GitHub Actions que ejecuta detección de secretos (`Gitleaks`), auditoría de privacidad/rutas y validación estructural/postura de topologías (`network-lint`).
 - **[`.github/scripts/check_privacy.sh`](.github/scripts/check_privacy.sh)** — Script de verificación para impedir la subida de binarios propietarios, licencias IOU, capturas PCAP, volcados locales o rutas personales.
+- **[`.github/scripts/check_network_repo.py`](.github/scripts/check_network_repo.py)** — Auditoría automatizada de JSON `.gns3`, completitud de `configs/` y reglas básicas de seguridad en configuraciones Cisco.
 - **[`scripts/setup_system_deps.sh`](scripts/setup_system_deps.sh)** — Script Bash para habilitar `i386`, instalar paquetes base (`dynamips`, `vpcs`, `libvirt`, módulos `PyQt6`, librerías 32-bit), enlazar `libcrypto.so.4`, instalar `ubridge` y asignar grupos `kvm`/`libvirt`.
 
 ## Estructura del repositorio
@@ -33,12 +38,17 @@ Repositorio de laboratorios de redes, seguridad de infraestructura y operación 
 .
 ├── .github/
 │   ├── scripts/
+│   │   ├── check_network_repo.py
 │   │   └── check_privacy.sh
 │   └── workflows/
 │       └── security-privacy.yml
 ├── .gitignore
 ├── README.md
 ├── docs/
+│   ├── casos_troubleshooting/
+│   │   ├── 01-dhcp-wifi-y-pat-nvi.md
+│   │   ├── 02-ospf-serial-hdlc-y-passive-interface.md
+│   │   └── 03-crashdump-iosvl2-qemu-kvm.md
 │   ├── hallazgos_y_resolucion.md
 │   ├── instalacion_gns3_debian_kali.md
 │   └── plataformas_y_entorno_gns3.md

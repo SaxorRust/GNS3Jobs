@@ -44,11 +44,12 @@ echo "[5/5] Agregando a '${TARGET_USER}' a los grupos kvm y libvirt..."
 usermod -aG kvm,libvirt "${TARGET_USER}"
 
 echo
-echo "Listo. Cierra e inicia sesión (o ejecuta 'newgrp kvm') para aplicar los nuevos grupos."
+echo "Listo. Cierra e inicia sesión para aplicar ambos grupos (kvm y libvirt); 'newgrp kvm' solo activa kvm en la subshell actual."
 echo "Verificaciones recomendadas:"
 echo "  gns3 --version"
 echo "  gns3server --version"
 echo "  ubridge -v"
 echo "  dynamips --help | head -n 5"
 echo "  vpcs -v"
+echo "  virsh --connect qemu:///system net-list --all"
 echo "  ldd <ruta_a_binario_iou_32bit>"

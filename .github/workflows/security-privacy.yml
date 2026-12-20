@@ -46,3 +46,18 @@ jobs:
           # con términos personales separados por '|' (ej. usuario|hostname|universidad) sin exponerlos en el repo.
           PRIVACY_BLOCKLIST_REGEX: ${{ secrets.PRIVACY_BLOCKLIST_REGEX }}
         run: bash .github/scripts/check_privacy.sh
+
+  network-lint:
+    name: Topology & Config Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run topology and config audit
+        run: python3 .github/scripts/check_network_repo.py
