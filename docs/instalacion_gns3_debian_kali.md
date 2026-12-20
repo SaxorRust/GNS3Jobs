@@ -25,7 +25,7 @@ Guía técnica para desplegar **GNS3 `3.0.6`** de forma nativa en distribuciones
 4. **Soporte `i386` para binarios Cisco IOU (`ELF 32-bit`):**
    - Los binarios IOU son ejecutables de 32 bits que enlazan dinámicamente contra `libcrypto.so.4`, `libc.so.6`, `libpthread.so.0`, `libm.so.6`, `libdl.so.2` y `libgcc_s.so.1`.
    - En sistemas modernos con OpenSSL 3 (`libssl3t64:i386` / `libcrypto.so.3`), tras habilitar la arquitectura `i386`, se requiere crear el enlace simbólico `/usr/lib/i386-linux-gnu/libcrypto.so.4 -> libcrypto.so.3`.
-   - Además, IOU requiere un archivo de licencia `~/.iourc` válido asociado al `<hostname>` local.
+   - Además, IOU requiere un archivo de licencia `~/.iourc` válido asociado al `<hostname>` local (no incluido ni generado por este repositorio; ver anomalía y mitigación de `xml.cisco.com` vía `127.0.0.127` en `/etc/hosts` dentro de [`hallazgos_y_resolucion.md`](hallazgos_y_resolucion.md#34-anomal%C3%ADa-de-licencia-en-cisco-iou-iourc-y-aislamiento-de-xmlciscocom)).
 
 ---
 

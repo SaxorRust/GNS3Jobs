@@ -51,9 +51,21 @@ Registro de ingeniería sobre incidencias reales detectadas al desplegar **GNS3 
 - **Causa:** Dynamips emula el procesador MIPS cargando la imagen en memoria sin una ROMMON completa ni circuito físico de reset.
 - **Procedimiento correcto:** guardar la configuración (`write memory`) y reiniciar la instancia desde GNS3 (**Stop → Start** o botón **Reload** de la interfaz). *(Avisos iniciales como `% Crashinfo may not be recovered at bootflash:crashinfo` o `%IFMGR-7-NO_IFINDEX_FILE` son normales en Dynamips).*
 
-### 3.3. Primer arranque de `IOSvL2` y consola IOU sin licencia
-- **IOSvL2 (`%Software-forced reload`):** en el primer arranque sin `flash:/nvram` inicializado en disco, puede producirse un fallo de integridad de memoria (`validblock_diagnose`) seguido de reinicio automático mientras se crea el almacenamiento inicial.
-- **IOU (`IOS On Unix`):** si el binario arranca en bucle imprimiendo el banner confidencial de IOU o rechaza el inicio, verificar que exista el archivo `~/.iourc` con licencia válida para el hostname local y que todas las dependencias 32-bit resuelvan con `ldd`.
+### 3.3. Fallo de `Cisco IOSvL2` (`15.2(4.0.55)E`) bajo QEMU/KVM
+- **IOSvL2 (`%Software-forced reload` / `Overflow(4)`):** la imagen antigua `vios_l2-adventerprisek9-m.vmdk.SSA.152-4.0.55.E` (*TEST ENGINEERING ESTG_WEEKLY BUILD*, 2015) falla de forma reproducible bajo QEMU `11.1.3` + KVM con corrupción de memoria (`validblock_diagnose`, `%SYS-2-LINKED` en `EEM ED ND`, `%SYS-3-BADMAGIC`, `%SYS-3-OVERRUN` y `CPU exception occurred: Overflow(4)`).
+  - **Solución:** apuntar la plantilla `Cisco IOSvL2` a la imagen `vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2` (`15.2(20200924:215240)`), verificada hasta el prompt `Switch>` con KVM y 16 interfaces `e1000`.
+
+### 3.4. Anomalía de licencia en `Cisco IOU` (`~/.iourc`) y aislamiento de `xml.cisco.com`
+- **Validación interna frente a `iou_license_check` en GNS3 `3.0.6`:** desactivar `iou_license_check` en la configuración de GNS3 únicamente omite la validación previa del controlador y deja sin definir la variable `IOURC`. El propio binario IOU exige internamente un archivo `~/.iourc` válido vinculado al `<hostname>` y `hostid` del sistema; cuando falta o no coincide, imprime el banner (`IOS On Unix - Cisco Systems confidential, internal use only`), escribe `IOURC: Could not open iourc file` en `stderr` y termina inmediatamente con código `0` sin levantar la consola del nodo.
+- **Tratamiento como anomalía (sin *keygen*):** por criterios de cumplimiento, higiene y seguridad del repositorio, **no se incluye, referencia ni proporciona ningún generador de licencias (*keygen*) ni archivos `.iourc`**. El fallo de arranque por ausencia de licencia válida queda documentado como anomalía conocida del binario; en entornos sin licencia IOU provista externamente, la alternativa recomendada es utilizar **Cisco IOSv** y **Cisco IOSvL2 (`High Iron`)** sobre QEMU/KVM.
+- **Comportamiento *phone-home* legado (`xml.cisco.com`) y `/etc/hosts`:** los binarios IOU heredados intentan resolver el dominio interno legado `xml.cisco.com`. Aunque actualmente no exista un servicio público activo tras ese dominio, bloquearlo localmente en `/etc/hosts` evita esperas y *timeouts* de DNS durante el arranque (especialmente en laboratorios aislados sin Internet) e impide cualquier salida de tráfico hacia el exterior:
+  ```text
+  127.0.0.127     xml.cisco.com
+  ```
+  - **Por qué `127.0.0.127`:** todo el bloque IPv4 `127.0.0.0/8` pertenece a la interfaz *loopback* (`lo`), por lo que responde localmente (`TTL 64`, latencia submilisegundo) sin colisionar con servicios locales en `127.0.0.1`.
+  - **Orden de resolución NSS (`/etc/nsswitch.conf`):** con `hosts: files mdns4_minimal [NOTFOUND=return] mymachines dns`, `files` (`/etc/hosts`) tiene prioridad sobre mDNS y DNS.
+  - **Verificación funcional:** comprobado con `getent hosts xml.cisco.com`, `getent ahosts xml.cisco.com`, `socket.gethostbyname` / `socket.getaddrinfo` en Python y `ping -c 2 xml.cisco.com`, obteniendo resolución determinista a `127.0.0.127` con `0%` de pérdida en *loopback*.
+- **Operación en topologías mixtas:** con las dependencias `i386` (`libcrypto.so.4`), `ubridge`, el aislamiento en `/etc/hosts` y una configuración local válida fuera del repositorio, los nodos **IOU L2** e **IOU L3** operan de forma estable junto a `Dynamips`, `QEMU/KVM` (`Cisco IOSv`) y `VPCS` (incluyendo enlaces seriales y Ethernet inter-plataforma).
 
 ---
 
@@ -78,5 +90,5 @@ Registro de ingeniería sobre incidencias reales detectadas al desplegar **GNS3 
 - **Causa:** en NAT clásico de Cisco IOS, el tráfico generado localmente en el router no atraviesa la interfaz `ip nat inside` en el flujo de entrada antes de enrutarse.
 
 ### 4.4. Capturas Wireshark por *pipe* y persistencia de configuraciones
-- **Capturas en vivo:** reiniciar o detener abruptamente la captura por *pipe* entre GNS3/`ubridge` y Wireshark puede generar errores de cabecera corrupta (`neither a supported pcap nor pcapng format`); basta con detener la captura desde GNS3 antes de cerrar Wireshark.
+- **Capturas en vivo:** detener y volver a iniciar la captura desde los controles internos de Wireshark sobre la misma entrada estándar (*pipe* de GNS3/`ubridge`) desincroniza el flujo y provoca `File type is neither a supported pcap nor pcapng format`; iniciar y detener siempre la captura desde el enlace en GNS3.
 - **Persistencia:** GNS3 guarda automáticamente la topología (`.gns3`), pero la configuración dentro de los dispositivos debe guardarse manualmente antes de apagar nodos (`write memory` en IOS y `save` en cada `VPCS`).

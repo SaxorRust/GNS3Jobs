@@ -17,6 +17,7 @@ Repositorio de prácticas de redes, topologías Cisco y documentación técnica 
 ## Topologías disponibles
 
 - **[`topologias/ConectividadBasicaPAT/`](topologias/ConectividadBasicaPAT/README.md)** — Laboratorio con router Cisco `7200` (`R1`), servidores DHCP para `PC1`/`PC2` (`VPCS`), enlace `NAT1` (`virbr0`) y configuración PAT (`ip nat inside source ... overload`).
+- **[`topologias/OSPFareaSimpleBasica/`](topologias/OSPFareaSimpleBasica/README.md)** — Laboratorio OSPFv2 en área única (`area 0`) multi-plataforma (`c7200` Dynamips, `Cisco IOSv` QEMU, `IOU L3`/`L2` y `VPCS`) con `passive-interface`, enlace Ethernet punto a punto y respaldo de configuración para `CiscoIOSv-1`.
 
 ## Estructura del repositorio
 
@@ -31,8 +32,15 @@ Repositorio de prácticas de redes, topologías Cisco y documentación técnica 
 ├── scripts/
 │   └── setup_system_deps.sh
 └── topologias/
-    └── ConectividadBasicaPAT/
+    ├── ConectividadBasicaPAT/
+    │   ├── README.md
+    │   ├── conectividad basica.gns3
+    │   └── project-files/
+    └── OSPFareaSimpleBasica/
+        ├── Diagrama de red.png
         ├── README.md
-        ├── conectividad basica.gns3
+        ├── OSPF2basico.gns3
+        ├── configs/
+        │   └── CiscoIOSv-1.cfg
         └── project-files/
 ```
