@@ -73,7 +73,7 @@ sudo ./scripts/setup_system_deps.sh
 
 Acciones que ejecuta:
 1. Habilita arquitectura `i386` (`dpkg --add-architecture i386`) y actualiza índices `apt`.
-2. Instala `dynamips`, `vpcs`, `libvirt-daemon-system`, `python3-pyqt6.qtsvg`, `python3-pyqt6.qtwebsockets`, `libc6:i386`, `libssl3t64:i386` y `libgcc-s1:i386`.
+2. Instala `dynamips`, `vpcs`, `busybox-static` (binario estático requerido por el motor Docker de GNS3), `libvirt-daemon-system`, `python3-pyqt6.qtsvg`, `python3-pyqt6.qtwebsockets`, `libc6:i386`, `libssl3t64:i386` y `libgcc-s1:i386`.
 3. Crea el enlace `/usr/lib/i386-linux-gnu/libcrypto.so.4 -> libcrypto.so.3` si no existe.
 4. Instala `ubridge` en `/usr/local/bin/ubridge` con capacidades de red (`cap_bpf,cap_net_admin,cap_net_raw=ep`) para permitir puenteo L2, interfaces TAP y filtros de paquetes sin ejecutar `ubridge` como `root`.
 5. Añade al usuario objetivo a los grupos `kvm` y `libvirt`.
@@ -96,6 +96,7 @@ ubridge -v
 getcap /usr/local/bin/ubridge
 dynamips --help | head -n 5
 vpcs -v
+which busybox-static && file "$(which busybox-static)"
 groups
 ```
 

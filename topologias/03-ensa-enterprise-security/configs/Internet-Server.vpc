@@ -1,0 +1,2 @@
+set pcname Internet-Server
+ip 203.0.113.100 203.0.113.1 24

@@ -31,6 +31,8 @@ Referencia de estructura de directorios, motores de emulación y requisitos téc
 | **Cisco IOU L2 / L3** | `iou` | Binario `ELF 32-bit i386` (`chmod 755`) | Arquitectura `i386`, `libc6:i386`, `libssl3t64:i386`, symlink `libcrypto.so.4`, `ubridge`, `~/.iourc` | GNS3 `3.0.6` usa `ubridge` (`iol_bridge`) en lugar de `iouyap`. |
 | **VPCS** (Hosts ligeros) | `vpcs` | Integrado (`/usr/bin/vpcs`) | Paquete `vpcs` | Soporta cliente DHCP y utilidades básicas (`ping`, `trace`, `save`). |
 | **NAT integrado** | `nat` (`builtin`) | Integrado | `libvirt-daemon-system` y red `default` (`virbr0`) activa | Alternativa fiable para salida a Internet cuando el host usa Wi-Fi en modo `managed`. |
+| **Debian Headless** (Servicios) | `docker` | Imagen Docker `debian:bookworm-slim` | Servicio `docker` y usuario en grupo `docker` | Contenedor ligero para Syslog, NTP, SSH y clientes de prueba (`console_type: telnet`). |
+| **Security Onion (CyberOps)** | `qemu` | `.qcow2` convertido desde `.ova` (`sata`) | `qemu-system-x86`, `/dev/kvm`, `4096 MB` RAM, `2 vCPU`, `3x e1000` | Consola `vnc`; usar `eth0` para gestión y `eth1` en modo promiscuo hacia puerto SPAN de `IOSvL2`. |
 
 ---
 
@@ -43,16 +45,15 @@ Referencia de estructura de directorios, motores de emulación y requisitos téc
 
 ---
 
-## 4. Arsenal previsto para Ciberseguridad, SOC y CyberOps (Fase 3+)
+## 4. Arsenal de Ciberseguridad, SOC y Firewalls Open Source (Fase 3+)
 
 Para laboratorios de **defensa, visibilidad SOC, análisis forense de red y pentesting controlado**, se priorizan plataformas abiertas sobre **QEMU/KVM** y **Docker** junto a imágenes **Cisco CML (`IOSv` / `IOSvL2`)**:
 
-| Rol de seguridad / red | Plataforma / Appliance sugerido | Motor GNS3 | Uso principal en laboratorio |
+| Rol de seguridad / red | Plataforma / Appliance | Motor GNS3 | Estado / Fuente oficial |
 |---|---|---|---|
-| **Firewall perimetral / DMZ** | `OPNsense` / `pfSense` / `VyOS` | `qemu` | Segmentación por zonas, NAT, VPN (IPsec/WireGuard), reglas stateful |
-| **Routing abierto / BGP** | `FRRouting (FRR)` / `VyOS` | `docker` / `qemu` | Topologías dual-homed BGP/OSPF multi-vendor |
-| **NIDS / Visibilidad de red** | `Suricata` / `Zeek` | `docker` / `qemu` | Inspección en puerto SPAN (`monitor session` en `IOSvL2`) y análisis de protocolos |
-| **SIEM / Telemetría SOC** | `Wazuh` / `syslog-ng` + colector NetFlow | `docker` / `qemu` | Centralización de Syslog, SNMPv3, NTP y correlación de alertas |
-| **Análisis forense / Pentest** | `Kali Linux` / `Alpine` + `tshark` | `qemu` / `docker` | Auditoría controlada, captura PCAP dirigida e inspección de artefactos |
+| **NIDS / SIEM / Forense SOC** | `Security Onion (CyberOps 16.04.6.5)` | `qemu` (`sata`, `e1000`) | **Integrado local** (`cyberops-security-onion-16.04.qcow2` convertido desde OVA) |
+| **Servicios Linux / Control** | `Debian Headless (Bookworm)` / `Kali` | `docker` | **Integrado local** (`debian:bookworm-slim`, `kalilinux/kali-rolling`) |
+| **Firewall perimetral / DMZ** | `OPNsense` / `pfSense CE` / `IPFire` | `qemu` | Descarga oficial (`opnsense.org/download`, `pfsense.org/download`, `ipfire.org/downloads`; ISO/nano instalable sobre disco `.qcow2` vacío) |
+| **Routing / Firewall CLI** | `VyOS` / `FRRouting (FRR)` | `qemu` / `docker` | Imágenes rolling oficiales (`vyos.io`) / contenedor `quay.io/frrouting/frr` |
 
-> **Regla de contención (OPSEC):** las topologías con tráfico de ataque simulado, escaneos activos o análisis forense deben operar en **segmentos aislados sin nodo `NAT`/`Cloud`**, usando snapshots `QCOW2` limpios.
+> **Regla de contención (OPSEC):** las topologías con tráfico de ataque simulado, escaneos activos o instancias legadas como `Security Onion 16.04` deben operar en **segmentos aislados sin nodo `NAT`/`Cloud`**, usando *linked clones* `QCOW2` limpios.

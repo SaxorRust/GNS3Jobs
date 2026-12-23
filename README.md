@@ -12,6 +12,7 @@ Repositorio de laboratorios de redes, seguridad de infraestructura y operación 
 |---|---|---|---|---|
 | **01** | [`01-conectividad-pat`](topologias/01-conectividad-pat/README.md) | DHCP Server, NAT Overload (PAT), salida vía `virbr0` | `Dynamips`, `VPCS`, `NAT` | [`R1.cfg`](topologias/01-conectividad-pat/configs/R1.cfg), [`PC1`](topologias/01-conectividad-pat/configs/PC1.vpc), [`PC2`](topologias/01-conectividad-pat/configs/PC2.vpc) |
 | **02** | [`02-ospf-area-simple`](topologias/02-ospf-area-simple/README.md) | OSPFv2 (`area 0`), `passive-interface`, enlace P2P, Serial HDLC, switching L2 | `Dynamips`, `QEMU (IOSv)`, `IOU L3/L2`, `VPCS` | [`R1.cfg`](topologias/02-ospf-area-simple/configs/R1.cfg), [`R2.cfg`](topologias/02-ospf-area-simple/configs/R2.cfg), [`IOU1.cfg`](topologias/02-ospf-area-simple/configs/IOU1.cfg), [`IOU2.cfg`](topologias/02-ospf-area-simple/configs/IOU2.cfg), [`CiscoIOSv-1.cfg`](topologias/02-ospf-area-simple/configs/CiscoIOSv-1.cfg) |
+| **03** | [`03-ensa-enterprise-security`](topologias/03-ensa-enterprise-security/README.md) | Integradora CCNA 3 ENSA: OSPF tuneado, Static NAT + PAT Pool, ACLs con `log`, **SSHv2**, Syslog, NTP, SNMPv3, Port-Security | `Dynamips`, `QEMU (IOSv/IOSvL2)`, `Docker (Debian)`, `VPCS` | [`BD-1.cfg`](topologias/03-ensa-enterprise-security/configs/BD-1.cfg), [`BD-2.cfg`](topologias/03-ensa-enterprise-security/configs/BD-2.cfg), [`BD-3.cfg`](topologias/03-ensa-enterprise-security/configs/BD-3.cfg), [`PP-1.cfg`](topologias/03-ensa-enterprise-security/configs/PP-1.cfg), [`PP-2.cfg`](topologias/03-ensa-enterprise-security/configs/PP-2.cfg), [`PP-3.cfg`](topologias/03-ensa-enterprise-security/configs/PP-3.cfg), [`SW-CORE.cfg`](topologias/03-ensa-enterprise-security/configs/SW-CORE.cfg) |
 
 ---
 
@@ -63,19 +64,30 @@ Repositorio de laboratorios de redes, seguridad de infraestructura y operación 
     │   │   ├── PC2.vpc
     │   │   └── R1.cfg
     │   └── project-files/
-    └── 02-ospf-area-simple/
-        ├── 02-ospf-area-simple.gns3
+    ├── 02-ospf-area-simple/
+    │   ├── 02-ospf-area-simple.gns3
+    │   ├── README.md
+    │   ├── configs/
+    │   │   ├── CiscoIOSv-1.cfg
+    │   │   ├── IOU1.cfg
+    │   │   ├── IOU2.cfg
+    │   │   ├── PC1.vpc
+    │   │   ├── PC2.vpc
+    │   │   ├── PC3.vpc
+    │   │   ├── PC4.vpc
+    │   │   ├── R1.cfg
+    │   │   └── R2.cfg
+    │   ├── diagrama.png
+    │   └── project-files/
+    └── 03-ensa-enterprise-security/
+        ├── 03-ensa-enterprise-security.gns3
         ├── README.md
         ├── configs/
-        │   ├── CiscoIOSv-1.cfg
-        │   ├── IOU1.cfg
-        │   ├── IOU2.cfg
-        │   ├── PC1.vpc
-        │   ├── PC2.vpc
-        │   ├── PC3.vpc
-        │   ├── PC4.vpc
-        │   ├── R1.cfg
-        │   └── R2.cfg
-        ├── diagrama.png
+        │   ├── BD-1.cfg .. BD-3.cfg
+        │   ├── ISP-Edge.cfg
+        │   ├── PP-1.cfg .. PP-3.cfg
+        │   ├── SW-CORE.cfg
+        │   ├── admin-server-setup.sh
+        │   └── *.vpc
         └── project-files/
 ```

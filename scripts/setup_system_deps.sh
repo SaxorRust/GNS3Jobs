@@ -17,10 +17,11 @@ echo "[1/5] Habilitando arquitectura i386 (requerida para binarios 32-bit como C
 dpkg --add-architecture i386
 apt-get update
 
-echo "[2/5] Instalando paquetes base (Dynamips, VPCS, libvirt, módulos PyQt6 y librerías i386)..."
+echo "[2/5] Instalando paquetes base (Dynamips, VPCS, busybox-static, libvirt, módulos PyQt6 y librerías i386)..."
 apt-get install -y \
   dynamips \
   vpcs \
+  busybox-static \
   libvirt-daemon-system \
   python3-pyqt6.qtsvg \
   python3-pyqt6.qtwebsockets \
